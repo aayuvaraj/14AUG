@@ -1,63 +1,33 @@
-const API_URL =
-    "http://localhost:5000/api/university";
-
-async function fetchUniversity() {
-
-    const status =
-        document.getElementById("status");
-
-    const card =
-        document.getElementById("universityCard");
-
-    try {
-
-        status.textContent =
-            "Fetching data...";
-
-        const response =
-            await fetch(API_URL);
-
-        if (!response.ok) {
-            throw new Error(
-                `HTTP Error: ${response.status}`
-            );
-        }
-
-        const data =
-            await response.json();
-
-        document.getElementById("title")
-            .textContent = data.title;
-
-        document.getElementById("description")
-            .textContent = data.description;
-
-        document.getElementById("message")
-            .textContent = data.message;
-
-        document.getElementById("logo")
-            .src = data.logo;
-
-        status.textContent =
-            "Request successful!";
-
-        status.className = "";
-
-        card.style.display = "flex";
-
-    }
-
-    catch (error) {
-
-        console.error(error);
-
-        status.textContent =
-            "Error: Failed to fetch";
-
-        status.className = "error";
-
-    }
-}
-
-// Fetch automatically when page loads
-fetchUniversity();
+src="https://i.ndtvimg.com/i/2017-05/kl-university_650x400_4149388361
+3.jpg" /> 
+<script> 
+const myImage = document.querySelector("img"); 
+const reqHeaders = new Headers(); 
+// a cached response is okay unless it's more than a week old 
+reqHeaders.set("Cache-Control", "max-age=604800"); 
+const options = { 
+headers: reqHeaders, 
+}; 
+// pass init as an "options" object with our headers 
+const req = new 
+Request("https://i.ndtvimg.com/i/2017-05/kl-university_650x400_414938
+83613.jpg", options); 
+fetch(req) 
+.then((response) => { 
+if (!response.ok) { 
+throw new Error(`HTTP error, status = 
+${response.status}`); 
+} 
+return response.blob(); 
+}) 
+.then((blob) => { 
+const objectURL = URL.createObjectURL(blob); 
+myImage.src = objectURL; 
+}) 
+.catch((error) => { 
+const p = document.createElement("p"); 
+p.appendChild(document.createTextNode(`Error: 
+${error.message}`)); 
+document.body.insertBefore(p, myImage); 
+}); 
+</script> 
